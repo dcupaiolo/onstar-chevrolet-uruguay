@@ -53,7 +53,7 @@ class LoginRaceTests(unittest.TestCase):
         """Coordinator and buttons share _token/_expires from different executor threads."""
         c = client_module.OnStarClient('test-user', 'test-password', 'test-secret', 'test-device')
         active, peak, guard = [0], [0], threading.Lock()
-        def request(path, **kwargs):
+        def request(path, *args, **kwargs):
             with guard:
                 active[0] += 1
                 peak[0] = max(peak[0], active[0])
