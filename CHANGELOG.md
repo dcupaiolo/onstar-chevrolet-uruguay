@@ -1,5 +1,12 @@
 # Cambios
 
+## v0.8.4-diego.1
+
+- Incorpora la base de zeus229 v0.8.4: arranque y cancelación remotos (journal SQLite durable, un intento por clic, sesión estimada de 15 min), robustez de consultas y reautenticación. Habilitado por defecto para Onix.
+- La clave de firma del cliente móvil ya no se distribuye con el componente: cargarla en Reconfigurar → Configuración avanzada (o `onstar_uy_private.json`) **antes** de actualizar.
+- `FUEL_USED` y `ODO_READ` con `state_class: total_increasing`.
+- Nombre de la integración: OnStar Chevrolet Argentina.
+
 ## v0.8.4 — versión estable
 
 - Cierre del desarrollo: el propietario validó varias veces el arranque remoto y su cancelación en un Onix Premier 2025 en Argentina, desde la versión instalada por Marketplace.

@@ -2,7 +2,7 @@
 
 Integración comunitaria de Chevrolet OnStar para Home Assistant, compatible con el servicio regional de Argentina y Uruguay. Permite consultar información del vehículo, recibir diagnósticos y ejecutar controles remotos desde Home Assistant.
 
-**Versión estable:** [v0.8.4](https://github.com/zeus229/onstar-chevrolet-argentina/releases/tag/v0.8.4). Conserva el código funcional que el propietario validó en su Chevrolet Onix Premier 2025 en Argentina, con varias pruebas físicas exitosas de arranque remoto y cancelación. Con esta publicación se da por cerrado el desarrollo de esta versión.
+**Versión estable:** [v0.8.4](https://github.com/dcupaiolo/onstar-chevrolet-uruguay/releases/tag/v0.8.4). Conserva el código funcional que el propietario validó en su Chevrolet Onix Premier 2025 en Argentina, con varias pruebas físicas exitosas de arranque remoto y cancelación. Con esta publicación se da por cerrado el desarrollo de esta versión.
 
 No es una integración oficial de GM, Chevrolet ni OnStar. Las funciones disponibles dependen del vehículo, la cuenta y el plan contratado.
 
@@ -51,9 +51,9 @@ La configuración se guarda de forma privada en Home Assistant, mediante **Confi
 
 ## Instalación
 
-[![Abrir repositorio en Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=zeus229&repository=onstar-chevrolet-argentina&category=integration)
+[![Abrir repositorio en Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=dcupaiolo&repository=onstar-chevrolet-uruguay&category=integration)
 
-1. En **Ajustes → Marketplace**, agregar `https://github.com/zeus229/onstar-chevrolet-argentina` como repositorio personalizado de tipo **Integración**.
+1. En **Ajustes → Marketplace**, agregar `https://github.com/dcupaiolo/onstar-chevrolet-uruguay` como repositorio personalizado de tipo **Integración**.
 2. Seleccionar la versión estable `v0.8.4`. Descargar e instalar. Reiniciar Home Assistant.
 3. En **Ajustes → Dispositivos y servicios → Agregar integración**, buscar **OnStar Chevrolet Argentina**.
 4. Ingresar correo y contraseña de myChevrolet. Configurar de forma privada el cliente móvil desde **Configuración avanzada** o mediante `onstar_uy_private.json` junto a `configuration.yaml`. Consultar [configuración del cliente](docs/CLAVE-CLIENTE.md).
@@ -107,7 +107,7 @@ Las pruebas están en `tests/`. Ver [CHANGELOG](CHANGELOG.md) para el historial 
 
 Las credenciales personales y la configuración privada del cliente se guardan en Home Assistant. No compartir contraseñas, claves, tokens, VIN, ubicación ni copias de seguridad. Ver [SECURITY.md](SECURITY.md).
 
-Para informar problemas, abrir un [issue](https://github.com/zeus229/onstar-chevrolet-argentina/issues) indicando versión de la integración, versión de Home Assistant, país, modelo y mensaje de error sin datos privados.
+Para informar problemas, abrir un [issue](https://github.com/dcupaiolo/onstar-chevrolet-uruguay/issues) indicando versión de la integración, versión de Home Assistant, país, modelo y mensaje de error sin datos privados.
 
 La integración no incluye tarjetas Lovelace ni automatizaciones personales. Cada usuario puede crear su propio panel usando las entidades disponibles.
 
@@ -115,7 +115,7 @@ Para desinstalar definitivamente, eliminar la entrada en **Ajustes → Dispositi
 
 ## Créditos y licencia
 
-Proyecto comunitario bajo licencia MIT, derivado de [dgg006/onstar-chevrolet-uruguay](https://github.com/dgg006/onstar-chevrolet-uruguay) y [dcupaiolo/onstar-chevrolet-uruguay](https://github.com/dcupaiolo/onstar-chevrolet-uruguay). Se conserva la atribución a sus autores y colaboradores, incluidos los aportes de diagnóstico, presión de neumáticos y pruebas de robustez.
+Proyecto comunitario bajo licencia MIT, derivado de [dgg006/onstar-chevrolet-uruguay](https://github.com/dgg006/onstar-chevrolet-uruguay) y de [zeus229/onstar-chevrolet-argentina](https://github.com/zeus229/onstar-chevrolet-argentina) (arranque remoto, contador de sesión, persistencia durable y robustez de consultas). Se conserva la atribución a sus autores y colaboradores, incluidos los aportes de diagnóstico, presión de neumáticos y pruebas de robustez.
 
 Referencias técnicas: [OnStarJS](https://github.com/samrum/OnStarJS), [OnStarJS2](https://github.com/BigThunderSR/OnStarJS) y [onstar2mqtt](https://github.com/BigThunderSR/onstar2mqtt). Desarrollo y documentación con asistencia de IA. Consultar [bases y sincronización](docs/UPSTREAM.md) para detalles de mantenimiento.
 
