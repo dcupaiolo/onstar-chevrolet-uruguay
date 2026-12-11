@@ -10,6 +10,9 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import DOMAIN
 
+# Contadores acumulados (solo suben)
+TOTAL_INCREASING_KEYS = frozenset({"FUEL_USED"})
+
 # key, label, unit (None for text), icon, precision, experimental
 SENSORS = (
     ("ODO_READ", "Kilometraje", "km", "mdi:counter", 1, False),
@@ -64,7 +67,10 @@ class OnStarSensor(CoordinatorEntity, SensorEntity):
         self._attr_name = name
         self._attr_unique_id = state["vin"] + "_" + key.lower()
         if unit is not None:
-            self._attr_state_class = SensorStateClass.MEASUREMENT
+            # Contadores acumulados que solo suben: total_increasing para estadisticas a largo plazo.
+            self._attr_state_class = (SensorStateClass.TOTAL_INCREASING
+                                      if key in TOTAL_INCREASING_KEYS
+                                      else SensorStateClass.MEASUREMENT)
             self._attr_native_unit_of_measurement = unit or None
             self._attr_suggested_display_precision = precision
         self._attr_icon = icon
