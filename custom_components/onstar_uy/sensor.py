@@ -11,7 +11,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from . import DOMAIN
 
 # Contadores acumulados (solo suben)
-TOTAL_INCREASING_KEYS = frozenset({"FUEL_USED"})
+TOTAL_INCREASING_KEYS = frozenset({"FUEL_USED", "ODO_READ"})
 
 # key, label, unit (None for text), icon, precision, experimental
 SENSORS = (
@@ -49,10 +49,13 @@ TIRE_SENSORS = (
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
+    from .estimated_session import OnStarEstimatedSession
+
     state = hass.data[DOMAIN][entry.entry_id]
     async_add_entities([OnStarSensor(state, *description) for description in SENSORS]
                        + [OnStarTireSensor(state, *description) for description in TIRE_SENSORS]
-                       + [OnStarOilChangeDate(state), OnStarAdvancedDiagnostics(state)])
+                       + [OnStarOilChangeDate(state), OnStarAdvancedDiagnostics(state),
+                          OnStarEstimatedSession(state)])
 
 
 class OnStarSensor(CoordinatorEntity, SensorEntity):

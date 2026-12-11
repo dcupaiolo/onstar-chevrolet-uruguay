@@ -2,9 +2,9 @@
 
 ## Valores predeterminados
 
-`custom_components/onstar_uy/app_client.json` contiene únicamente `client_id`,
-`client_secret` y `app_version` de myChevrolet Android 8.19.0. No contiene datos
-personales. Al instalar normalmente sólo se pide correo y contraseña de la cuenta.
+El componente no distribuye la clave de firma (`client_secret`). Usar la
+configuración avanzada o el archivo privado de HA indicado más abajo. Migrar una
+instalación que dependiera de un archivo de distribución antes de reemplazarlo.
 
 La comparación estática de 8.1.0, 8.11.0, 8.17.0 y 8.19.0 encontró claves diferentes.
 Las parejas de 8.11.0 y 8.19.0 permitieron autenticación y consultas de diagnóstico
@@ -14,7 +14,7 @@ futura. Un error puede deberse también a la cuenta, conexión o cambios del ser
 
 ## Cambiar desde Home Assistant
 
-1. Abrir Ajustes → Dispositivos y servicios → OnStar Chevrolet Uruguay.
+1. Abrir Ajustes → Dispositivos y servicios → OnStar Chevrolet Argentina (una entrada anterior puede conservar el nombre de Uruguay).
 2. En el menú de la entrada, elegir Reconfigurar.
 3. Desplegar Configuración avanzada.
 4. Ingresar el identificador y su clave de la misma versión del APK, junto con
@@ -28,8 +28,7 @@ La versión se aplica a los encabezados de las solicitudes. La integración se
 recarga después de una validación exitosa. Se conservan entidades y automatizaciones.
 
 Los ajustes guardados en Home Assistant tienen prioridad y sobreviven a HACS.
-Editar el JSON distribuido cambia los predeterminados; HACS puede reemplazar ese
-archivo y no modifica una pareja guardada explícitamente desde la interfaz.
+No guardar una clave en el directorio del componente.
 
 ## Compatibilidad con archivos privados anteriores
 

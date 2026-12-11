@@ -41,8 +41,13 @@ async def async_setup(hass, config):
 
 
 async def async_setup_entry(hass, entry):
+    previous = hass.data.get(DOMAIN, {}).get(entry.entry_id)
+    if previous:
+        previous["client"].request_engine_revocation()
+        await hass.async_add_executor_job(previous["client"].revoke_engine)
     settings = entry.data
     client = make_client(settings, hass.config.path(KEY_FILENAME))
+    client.configure_engine_storage(hass.config.path(".storage", "onstar_uy_engine.sqlite"))
     try:
         vehicles = await hass.async_add_executor_job(client.vehicles)
         vin = settings.get("vin")
@@ -73,10 +78,25 @@ async def async_setup_entry(hass, entry):
     async def update():
         try:
             refresh = {"health": "CACHED", "location": "CACHED", "position": None}
+            refresh_failed = False
             if settings.get("auto_refresh", True) or state["force_refresh"]:
                 state["force_refresh"] = False
-                refresh = await hass.async_add_executor_job(client.refresh, vin)
-            result = await hass.async_add_executor_job(client.health, vin)
+                try:
+                    refresh = await hass.async_add_executor_job(client.refresh, vin)
+                except OnStarAuthError:
+                    raise
+                except OnStarError:
+                    LOGGER.debug("No se pudo actualizar el vehículo; se consultan datos guardados")
+                    refresh.update(health="ERROR", location="ERROR")
+                    refresh_failed = True
+            try:
+                result = await hass.async_add_executor_job(client.health, vin)
+            except OnStarAuthError:
+                raise
+            except OnStarError:
+                if not refresh_failed or coordinator.data is None:
+                    raise
+                return {**coordinator.data, "refresh": {"health": "ERROR", "location": "ERROR"}}
             readings = health_readings(result)
             try:
                 extra = await hass.async_add_executor_job(client.extra_readings, vin)
@@ -120,6 +140,10 @@ async def async_setup_entry(hass, entry):
 
 
 async def async_unload_entry(hass, entry):
+    state = hass.data.get(DOMAIN, {}).get(entry.entry_id)
+    if state:
+        state["client"].request_engine_revocation()
+        await hass.async_add_executor_job(state["client"].revoke_engine)
     unloaded = await hass.config_entries.async_unload_platforms(entry, ["sensor", "binary_sensor", "device_tracker", "button"])
     if unloaded:
         hass.data[DOMAIN].pop(entry.entry_id, None)

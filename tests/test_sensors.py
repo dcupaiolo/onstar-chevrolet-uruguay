@@ -16,7 +16,7 @@ def load_platform(name):
         def __init__(self, value): self.coordinator = value
     coordinator.CoordinatorEntity = CoordinatorEntity
     platform.SensorEntity = type('SensorEntity', (), {})
-    platform.SensorStateClass = types.SimpleNamespace(MEASUREMENT='measurement')
+    platform.SensorStateClass = types.SimpleNamespace(MEASUREMENT='measurement', TOTAL_INCREASING='total_increasing')
     platform.BinarySensorEntity = type('BinarySensorEntity', (), {})
     platform.BinarySensorDeviceClass = types.SimpleNamespace(PROBLEM='problem')
     path = Path(__file__).resolve().parents[1] / ('custom_components/onstar_uy/' + name + '.py')
